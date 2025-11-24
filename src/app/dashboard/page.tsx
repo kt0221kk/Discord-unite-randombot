@@ -273,6 +273,7 @@ export default function Dashboard() {
             }}
           >
             <option value="random">完全ランダム</option>
+            <option value="triple-choice">3択モード（各プレイヤーに3種類のポケモン）</option>
             <option value="balanced">バランス型（全ロール1つずつ）</option>
             <option value="offensive">攻撃型編成（Attacker 3 + Speedster 2）</option>
             <option value="defensive">防御型編成（Defender 2 + Supporter 2 + All-Rounder 1）</option>

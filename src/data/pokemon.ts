@@ -25,7 +25,6 @@ export const pokemonList: Pokemon[] = [
   { id: 'chandelure', name: 'シャンデラ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'inteleon', name: 'インテレオン', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'mewtwo-y', name: 'ミュウツー(Y)', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
-  { id: 'mega-mewtwo-y', name: 'メガミュウツーY', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'miraidon', name: 'ミライドン', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'armarouge', name: 'グレンアルマ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'latios', name: 'ラティオス', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },

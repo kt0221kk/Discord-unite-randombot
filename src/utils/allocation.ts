@@ -4,6 +4,7 @@ import { DiscordMember } from "@/lib/discord";
 export interface Player extends DiscordMember {
   team: 'A' | 'B';
   assignedPokemon: Pokemon;
+  pokemonOptions?: Pokemon[]; // 3択モード用のオプション
 }
 
 export interface Spectator extends DiscordMember {
@@ -23,7 +24,7 @@ export interface AllocationOptions {
   pickMode?: PickMode;
 }
 
-export type PickMode = 
+export type PickMode =
   | 'random'
   | 'balanced'
   | 'offensive'
@@ -34,7 +35,8 @@ export type PickMode =
   | 'special'
   | 'melee'
   | 'ranged'
-  | 'chaos';
+  | 'chaos'
+  | 'triple-choice';  // 3択モード（各プレイヤーに3種類のポケモンを提示）
 
 export function shuffleArray<T>(array: T[]): T[] {
   const newArray = [...array];
@@ -62,114 +64,98 @@ function selectPokemonByMode(mode: PickMode, teamSize: number): Pokemon[] {
     }
 
     case 'offensive': {
-      // Attacker 3 + Speedster 2
-      const attackers = pokemonList.filter(p => p.role === 'Attacker');
-      const speedsters = pokemonList.filter(p => p.role === 'Speedster');
+      // Attacker 3 + Speedster 2（被りなし）
+      const attackers = shuffleArray(pokemonList.filter(p => p.role === 'Attacker'));
+      const speedsters = shuffleArray(pokemonList.filter(p => p.role === 'Speedster'));
       const selectedPokemon: Pokemon[] = [];
 
-      for (let i = 0; i < 3; i++) {
-        selectedPokemon.push(attackers[Math.floor(Math.random() * attackers.length)]);
+      // Attacker 3体を被りなしで選択
+      for (let i = 0; i < 3 && i < attackers.length; i++) {
+        selectedPokemon.push(attackers[i]);
       }
-      for (let i = 0; i < 2; i++) {
-        selectedPokemon.push(speedsters[Math.floor(Math.random() * speedsters.length)]);
+      // Speedster 2体を被りなしで選択
+      for (let i = 0; i < 2 && i < speedsters.length; i++) {
+        selectedPokemon.push(speedsters[i]);
       }
 
       return shuffleArray(selectedPokemon);
     }
 
     case 'defensive': {
-      // Defender 2 + Supporter 2 + All-Rounder 1
-      const defenders = pokemonList.filter(p => p.role === 'Defender');
-      const supporters = pokemonList.filter(p => p.role === 'Supporter');
-      const allRounders = pokemonList.filter(p => p.role === 'All-Rounder');
+      // Defender 2 + Supporter 2 + All-Rounder 1（被りなし）
+      const defenders = shuffleArray(pokemonList.filter(p => p.role === 'Defender'));
+      const supporters = shuffleArray(pokemonList.filter(p => p.role === 'Supporter'));
+      const allRounders = shuffleArray(pokemonList.filter(p => p.role === 'All-Rounder'));
       const selectedPokemon: Pokemon[] = [];
 
-      for (let i = 0; i < 2; i++) {
-        selectedPokemon.push(defenders[Math.floor(Math.random() * defenders.length)]);
+      // Defender 2体を被りなしで選択
+      for (let i = 0; i < 2 && i < defenders.length; i++) {
+        selectedPokemon.push(defenders[i]);
       }
-      for (let i = 0; i < 2; i++) {
-        selectedPokemon.push(supporters[Math.floor(Math.random() * supporters.length)]);
+      // Supporter 2体を被りなしで選択
+      for (let i = 0; i < 2 && i < supporters.length; i++) {
+        selectedPokemon.push(supporters[i]);
       }
-      selectedPokemon.push(allRounders[Math.floor(Math.random() * allRounders.length)]);
+      // All-Rounder 1体を選択
+      if (allRounders.length > 0) {
+        selectedPokemon.push(allRounders[0]);
+      }
 
       return shuffleArray(selectedPokemon);
     }
 
     case 'speed': {
-      // Speedster 3 + Attacker 2
-      const speedsters = pokemonList.filter(p => p.role === 'Speedster');
-      const attackers = pokemonList.filter(p => p.role === 'Attacker');
+      // Speedster 3 + Attacker 2（被りなし）
+      const speedsters = shuffleArray(pokemonList.filter(p => p.role === 'Speedster'));
+      const attackers = shuffleArray(pokemonList.filter(p => p.role === 'Attacker'));
       const selectedPokemon: Pokemon[] = [];
 
-      for (let i = 0; i < 3; i++) {
-        selectedPokemon.push(speedsters[Math.floor(Math.random() * speedsters.length)]);
+      // Speedster 3体を被りなしで選択
+      for (let i = 0; i < 3 && i < speedsters.length; i++) {
+        selectedPokemon.push(speedsters[i]);
       }
-      for (let i = 0; i < 2; i++) {
-        selectedPokemon.push(attackers[Math.floor(Math.random() * attackers.length)]);
+      // Attacker 2体を被りなしで選択
+      for (let i = 0; i < 2 && i < attackers.length; i++) {
+        selectedPokemon.push(attackers[i]);
       }
 
       return shuffleArray(selectedPokemon);
     }
 
     case 'role-unified': {
-      // 全員同じロール
+      // 全員同じロール（被りなし）
       const randomRole = roles[Math.floor(Math.random() * roles.length)];
-      const rolePokemons = pokemonList.filter(p => p.role === randomRole);
-      const selectedPokemon: Pokemon[] = [];
+      const rolePokemons = shuffleArray(pokemonList.filter(p => p.role === randomRole));
 
-      for (let i = 0; i < teamSize; i++) {
-        selectedPokemon.push(rolePokemons[Math.floor(Math.random() * rolePokemons.length)]);
-      }
-
-      return selectedPokemon;
+      return rolePokemons.slice(0, teamSize);
     }
 
     case 'physical': {
-      // 全員Physical
-      const physicalPokemons = pokemonList.filter(p => p.damageType === 'Physical');
-      const selectedPokemon: Pokemon[] = [];
+      // 全員Physical（被りなし）
+      const physicalPokemons = shuffleArray(pokemonList.filter(p => p.damageType === 'Physical'));
 
-      for (let i = 0; i < teamSize; i++) {
-        selectedPokemon.push(physicalPokemons[Math.floor(Math.random() * physicalPokemons.length)]);
-      }
-
-      return shuffleArray(selectedPokemon);
+      return physicalPokemons.slice(0, teamSize);
     }
 
     case 'special': {
-      // 全員Special
-      const specialPokemons = pokemonList.filter(p => p.damageType === 'Special');
-      const selectedPokemon: Pokemon[] = [];
+      // 全員Special（被りなし）
+      const specialPokemons = shuffleArray(pokemonList.filter(p => p.damageType === 'Special'));
 
-      for (let i = 0; i < teamSize; i++) {
-        selectedPokemon.push(specialPokemons[Math.floor(Math.random() * specialPokemons.length)]);
-      }
-
-      return shuffleArray(selectedPokemon);
+      return specialPokemons.slice(0, teamSize);
     }
 
     case 'melee': {
-      // 全員Melee
-      const meleePokemons = pokemonList.filter(p => p.attackType === 'Melee');
-      const selectedPokemon: Pokemon[] = [];
+      // 全員Melee（被りなし）
+      const meleePokemons = shuffleArray(pokemonList.filter(p => p.attackType === 'Melee'));
 
-      for (let i = 0; i < teamSize; i++) {
-        selectedPokemon.push(meleePokemons[Math.floor(Math.random() * meleePokemons.length)]);
-      }
-
-      return shuffleArray(selectedPokemon);
+      return meleePokemons.slice(0, teamSize);
     }
 
     case 'ranged': {
-      // 全員Ranged
-      const rangedPokemons = pokemonList.filter(p => p.attackType === 'Ranged');
-      const selectedPokemon: Pokemon[] = [];
+      // 全員Ranged（被りなし）
+      const rangedPokemons = shuffleArray(pokemonList.filter(p => p.attackType === 'Ranged'));
 
-      for (let i = 0; i < teamSize; i++) {
-        selectedPokemon.push(rangedPokemons[Math.floor(Math.random() * rangedPokemons.length)]);
-      }
-
-      return shuffleArray(selectedPokemon);
+      return rangedPokemons.slice(0, teamSize);
     }
 
     case 'chaos': {
@@ -232,8 +218,39 @@ export function allocateTeams(
 
   let teamAPokemon: Pokemon[];
   let teamBPokemon: Pokemon[];
+  let teamAOptions: Pokemon[][] = [];
+  let teamBOptions: Pokemon[][] = [];
 
-  if (pickMode !== 'random' && options?.pickMode) {
+  if (pickMode === 'triple-choice') {
+    // 3択モード：各プレイヤーに3つのポケモンオプションを割り当て
+    const shuffledPokemon = shuffleArray(pokemonList);
+    let usedIndex = 0;
+
+    // Team A の各プレイヤーに3つずつ割り当て
+    for (let i = 0; i < TEAM_SIZE; i++) {
+      const options: Pokemon[] = [];
+      for (let j = 0; j < 3; j++) {
+        options.push(shuffledPokemon[usedIndex % shuffledPokemon.length]);
+        usedIndex++;
+      }
+      teamAOptions.push(options);
+    }
+
+    // Team B の各プレイヤーに3つずつ割り当て
+    for (let i = 0; i < TEAM_SIZE; i++) {
+      const options: Pokemon[] = [];
+      for (let j = 0; j < 3; j++) {
+        options.push(shuffledPokemon[usedIndex % shuffledPokemon.length]);
+        usedIndex++;
+      }
+      teamBOptions.push(options);
+    }
+
+    // 各オプションの最初のポケモンをデフォルトで割り当て
+    teamAPokemon = teamAOptions.map(opts => opts[0]);
+    teamBPokemon = teamBOptions.map(opts => opts[0]);
+
+  } else if (pickMode !== 'random' && options?.pickMode) {
     // ピックモードが指定されている場合、各チーム独立に選択
     teamAPokemon = selectPokemonByMode(pickMode, TEAM_SIZE);
     teamBPokemon = selectPokemonByMode(pickMode, TEAM_SIZE);
@@ -274,12 +291,14 @@ export function allocateTeams(
     ...member,
     team: 'A',
     assignedPokemon: teamAPokemon[index],
+    pokemonOptions: teamAOptions.length > 0 ? teamAOptions[index] : undefined,
   }));
 
   const teamB: Player[] = teamBMembers.map((member, index) => ({
     ...member,
     team: 'B',
     assignedPokemon: teamBPokemon[index],
+    pokemonOptions: teamBOptions.length > 0 ? teamBOptions[index] : undefined,
   }));
 
   const spectators: Spectator[] = spectatorMembers.map(member => ({

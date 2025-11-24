@@ -54,7 +54,6 @@ export const pokemonList: Pokemon[] = [
   { id: 'zoroark', name: 'ゾロアーク', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
   { id: 'leafeon', name: 'リーフィア', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
   { id: 'meowscarada', name: 'マスカーニャ', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
-  { id: 'pawmot', name: 'パーモット', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
   { id: 'darkrai', name: 'ダークライ', role: 'Speedster', attackType: 'Melee', damageType: 'Special' },
   { id: 'galarian-rapidash', name: 'ガラルギャロップ', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
 
@@ -97,5 +96,6 @@ export const pokemonList: Pokemon[] = [
   { id: 'mega-charizard-x', name: 'メガリザードンX', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
   { id: 'mega-lucario', name: 'メガルカリオ', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
   { id: 'empoleon', name: 'エンペルト', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
+  { id: 'pawmot', name: 'パーモット', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
 
 ];

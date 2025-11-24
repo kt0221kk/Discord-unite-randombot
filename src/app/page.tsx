@@ -1,17 +1,18 @@
 'use client';
 
 import { signIn, useSession } from "next-auth/react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Home() {
+  const router = useRouter();
   const { data: session, status } = useSession();
 
   useEffect(() => {
     if (status === 'authenticated') {
-      redirect('/dashboard');
+      router.push('/dashboard');
     }
-  }, [status]);
+  }, [status, router]);
 
   return (
     <main className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '80vh', textAlign: 'center' }}>

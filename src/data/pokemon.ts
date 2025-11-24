@@ -28,7 +28,8 @@ export const pokemonList: Pokemon[] = [
   { id: 'miraidon', name: 'ミライドン', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'armarouge', name: 'グレンアルマ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'latios', name: 'ラティオス', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
-
+  { id: 'alolan-pikachu', name: 'アローラライチュウ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
+  { id: 'Espeon', name: 'エーフィ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   // Defender (ディフェンス型)
   { id: 'blastoise', name: 'カメックス', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
   { id: 'slowbro', name: 'ヤドラン', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },

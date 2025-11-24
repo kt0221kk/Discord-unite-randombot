@@ -42,7 +42,6 @@ export const pokemonList: Pokemon[] = [
   { id: 'lapras', name: 'ラプラス', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
   { id: 'umbreon', name: 'ブラッキー', role: 'Defender', attackType: 'Melee', damageType: 'Physical' },
   { id: 'ho-oh', name: 'ホウオウ', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
-  { id: 'suicune', name: 'スイクン', role: 'Defender', attackType: 'Melee', damageType: 'Special' },
   { id: 'vaporeon', name: 'シャワーズ', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
 
   // Speedster (スピード型)
@@ -97,5 +96,6 @@ export const pokemonList: Pokemon[] = [
   { id: 'mega-lucario', name: 'メガルカリオ', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
   { id: 'empoleon', name: 'エンペルト', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
   { id: 'pawmot', name: 'パーモット', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
+  { id: 'suicune', name: 'スイクン', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
 
 ];

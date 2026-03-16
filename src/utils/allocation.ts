@@ -7,9 +7,7 @@ export interface Player extends DiscordMember {
   pokemonOptions?: Pokemon[]; // 3択モード用のオプション
 }
 
-export interface Spectator extends DiscordMember {
-  // 観戦枠のメンバー
-}
+export type Spectator = DiscordMember;
 
 export interface AllocationResult {
   teamA: Player[];
@@ -218,8 +216,8 @@ export function allocateTeams(
 
   let teamAPokemon: Pokemon[];
   let teamBPokemon: Pokemon[];
-  let teamAOptions: Pokemon[][] = [];
-  let teamBOptions: Pokemon[][] = [];
+  const teamAOptions: Pokemon[][] = [];
+  const teamBOptions: Pokemon[][] = [];
 
   if (pickMode === 'triple-choice') {
     // 3択モード：各プレイヤーに3つのポケモンオプションを割り当て

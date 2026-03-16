@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { DiscordMember, DiscordChannel } from "@/lib/discord";
 import { allocateTeams, AllocationResult, PickMode } from "@/utils/allocation";
+import { Pokemon } from "@/data/pokemon";
 import { TeamDisplay } from "@/components/TeamDisplay";
 import { AddMemberModal } from "@/components/AddMemberModal";
 import { SpectatorDisplay } from "@/components/SpectatorDisplay";
@@ -93,9 +94,9 @@ export default function Dashboard() {
       }
       
       setMembers(data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.message || 'メンバー一覧の取得に失敗しました');
+      setError(err instanceof Error ? err.message : 'メンバー一覧の取得に失敗しました');
     } finally {
       setLoading(false);
     }
@@ -111,9 +112,9 @@ export default function Dashboard() {
       const result = allocateTeams(
         members,
         {
-          role: selectedRoles.length > 0 ? selectedRoles as any : undefined,
-          attackType: selectedAttackTypes.length > 0 ? selectedAttackTypes as any : undefined,
-          damageType: selectedDamageTypes.length > 0 ? selectedDamageTypes as any : undefined,
+          role: selectedRoles.length > 0 ? (selectedRoles as Pokemon['role'][]) : undefined,
+          attackType: selectedAttackTypes.length > 0 ? (selectedAttackTypes as Pokemon['attackType'][]) : undefined,
+          damageType: selectedDamageTypes.length > 0 ? (selectedDamageTypes as Pokemon['damageType'][]) : undefined,
           pickMode: pickMode,
         },
         priorityMembers
@@ -124,8 +125,8 @@ export default function Dashboard() {
       setPriorityMembers(result.spectators);
 
       setError('');
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'エラーが発生しました');
     }
   };
 

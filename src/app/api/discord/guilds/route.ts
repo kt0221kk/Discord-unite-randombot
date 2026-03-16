@@ -30,10 +30,10 @@ export async function GET() {
     const botGuildIds = new Set(botGuilds.map(g => g.id));
 
     // Mark guilds where bot is present
-    const guilds = userGuilds.map((g: any) => ({
+    const guilds = userGuilds.map((g: { id: string; [key: string]: unknown }) => ({
       ...g,
       hasBot: botGuildIds.has(g.id)
-    })).sort((a: any, b: any) => (b.hasBot === a.hasBot) ? 0 : b.hasBot ? 1 : -1);
+    })).sort((a: { hasBot: boolean }, b: { hasBot: boolean }) => (b.hasBot === a.hasBot) ? 0 : b.hasBot ? 1 : -1);
 
     return NextResponse.json(guilds);
   } catch (error) {

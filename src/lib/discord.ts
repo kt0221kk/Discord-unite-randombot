@@ -61,8 +61,8 @@ export interface DiscordGuild {
 
 export async function getBotGuilds(): Promise<DiscordGuild[]> {
   try {
-    const guilds = (await rest.get(Routes.userGuilds())) as any[];
-    return guilds.map((g: any) => ({
+    const guilds = (await rest.get(Routes.userGuilds())) as { id: string, name: string, icon: string | null }[];
+    return guilds.map(g => ({
       id: g.id,
       name: g.name,
       icon: g.icon,
@@ -79,11 +79,11 @@ export async function getGuildMembers(guildId: string): Promise<DiscordMember[]>
     const members = (await rest.get(
       Routes.guildMembers(guildId),
       { query: new URLSearchParams({ limit: '1000' }) }
-    )) as any[];
+    )) as { user: { id: string, username: string, discriminator: string, avatar: string | null, bot?: boolean } }[];
 
     console.log(`Fetched ${members.length} members`);
 
-    return members.map((m: any) => ({
+    return members.map(m => ({
       id: m.user.id,
       username: m.user.username,
       discriminator: m.user.discriminator,
@@ -98,10 +98,10 @@ export async function getGuildMembers(guildId: string): Promise<DiscordMember[]>
 
 export async function getGuildChannels(guildId: string): Promise<DiscordChannel[]> {
   try {
-    const channels = (await rest.get(Routes.guildChannels(guildId))) as any[];
+    const channels = (await rest.get(Routes.guildChannels(guildId))) as { id: string, name: string, type: number }[];
     return channels
-      .filter((c: any) => c.type === 2) // 2 is GuildVoice
-      .map((c: any) => ({
+      .filter(c => c.type === 2) // 2 is GuildVoice
+      .map(c => ({
         id: c.id,
         name: c.name,
         type: c.type,

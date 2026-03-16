@@ -21,9 +21,9 @@ export async function GET(request: NextRequest) {
     }
     
     return NextResponse.json(members);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error(error);
-    if (error.code === 50001) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 50001) {
       return NextResponse.json({ 
         error: "Missing Access: Bot lacks 'Server Members Intent'. Please enable it in the Discord Developer Portal." 
       }, { status: 403 });

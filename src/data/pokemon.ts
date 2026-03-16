@@ -30,6 +30,7 @@ export const pokemonList: Pokemon[] = [
   { id: 'latios', name: 'ラティオス', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'alolan-pikachu', name: 'アローラライチュウ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   { id: 'Espeon', name: 'エーフィ', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
+  { id: 'zapdos', name: 'サンダー', role: 'Attacker', attackType: 'Ranged', damageType: 'Special' },
   // Defender (ディフェンス型)
   { id: 'blastoise', name: 'カメックス', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
   { id: 'slowbro', name: 'ヤドラン', role: 'Defender', attackType: 'Ranged', damageType: 'Special' },
@@ -55,6 +56,7 @@ export const pokemonList: Pokemon[] = [
   { id: 'meowscarada', name: 'マスカーニャ', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
   { id: 'darkrai', name: 'ダークライ', role: 'Speedster', attackType: 'Melee', damageType: 'Special' },
   { id: 'galarian-rapidash', name: 'ガラルギャロップ', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
+  { id: 'meowth', name: 'ニャース', role: 'Speedster', attackType: 'Melee', damageType: 'Physical' },
 
   // Supporter (サポート型)
   { id: 'wigglytuff', name: 'プクリン', role: 'Supporter', attackType: 'Melee', damageType: 'Special' },
@@ -97,5 +99,10 @@ export const pokemonList: Pokemon[] = [
   { id: 'empoleon', name: 'エンペルト', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
   { id: 'pawmot', name: 'パーモット', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
   { id: 'suicune', name: 'スイクン', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
+  { id: 'mega-charizard-y', name: 'メガリザードンY', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
+  { id: 'mega-gyarados', name: 'メガギャラドス', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
+  { id: 'scyther', name: 'ストライク', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
+  { id: 'moltres', name: 'ファイヤー', role: 'All-Rounder', attackType: 'Melee', damageType: 'Special' },
+  { id: 'sirfetchd', name: 'ネギガナイト', role: 'All-Rounder', attackType: 'Melee', damageType: 'Physical' },
 
 ];
